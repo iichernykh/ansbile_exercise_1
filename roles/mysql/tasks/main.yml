@@ -1,0 +1,21 @@
+- name: "Ubuntu tasks"
+  include_tasks: "ubuntu.yml"
+  when: ansible_os_family == "Debian"
+
+- name: "Centos tasks"
+  include_tasks: "centos.yml"
+  when: ansible_os_family == "RedHat"
+
+- name: "Delete anonymous user"
+  community.mysql.mysql_user:
+    login_user: "root"
+    login_password: "password"
+    name: ""
+    state: "absent"
+
+- name: "Delete test DB"
+  community.mysql.mysql_db:
+    login_user: "root"
+    login_password: "password"
+    name: "test"
+    state: "absent"

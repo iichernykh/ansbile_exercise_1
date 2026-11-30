@@ -1,0 +1,31 @@
+- name: "Install php"
+  ansible.builtin.apt:
+    name: "{{ item }}"
+    state: "present"
+    update_cache: true
+  with_items:
+  - "php-fpm"
+  - "php-mysql"
+
+- name: "Copy php landing"
+  ansible.builtin.copy:
+    src: "test-php/php_test/"
+    dest: "/var/www/html"
+    owner: "vagrant"
+    group: "vagrant"
+    mode: "0644"
+
+- name: "Set up php config"
+  ansible.builtin.copy:
+    src: "test-php/nginx_ubuntu.conf"
+    dest: "/etc/nginx/sites-available/default.conf"
+    owner: "root"
+    group: "root"
+    mode: "0644"
+    force: "yes"
+
+- name: "Set up config link"
+  ansible.builtin.file:
+    src: "/etc/nginx/sites-available/default.conf"
+    dest: "/etc/nginx/sites-enabled/default"
+    state: "link"
