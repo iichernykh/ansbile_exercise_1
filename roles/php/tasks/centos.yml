@@ -10,15 +10,10 @@
   ansible.builtin.copy:
     src: "test-php/php_test/"
     dest: "/usr/share/nginx/html"
-    owner: "vagrant"
-    group: "vagrant"
-    mode: "0644"
+
 
 - name: "Set up php config"
   ansible.builtin.copy:
     src: "test-php/nginx_centos.conf"
     dest: "/etc/nginx/conf.d/app.conf"
-    owner: "root"
-    group: "root"
-    mode: "0644"
-    force: "yes"
+    force: true

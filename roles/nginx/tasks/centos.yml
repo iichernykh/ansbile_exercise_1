@@ -13,6 +13,3 @@
   ansible.builtin.copy:
     src: "html"
     dest: "/usr/share/nginx"
-    owner: "vagrant"
-    group: "vagrant"
-    mode: "0644"
