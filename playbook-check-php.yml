@@ -18,7 +18,6 @@
 
 - name: remotecheck
   hosts: 'all'
-  connection: local
   gather_facts: false
   tasks:
 
@@ -28,6 +27,7 @@
         method: GET
         status_code: 200
         return_content: true
+      deligate_to: localhost
       register: remote_contents
       failed_when: "remote_contents.status != 200 or 'VERSION' not in remote_contents.content"
       with_items:
